@@ -28,6 +28,7 @@ import org.apache.arrow.vector.DateDayVector;
 import org.apache.arrow.vector.DateMilliVector;
 import org.apache.arrow.vector.Decimal256Vector;
 import org.apache.arrow.vector.Decimal32Vector;
+import org.apache.arrow.vector.Decimal64Vector;
 import org.apache.arrow.vector.DecimalVector;
 import org.apache.arrow.vector.DurationVector;
 import org.apache.arrow.vector.ExtensionTypeVector;
@@ -267,6 +268,8 @@ public class ValidateVectorTypeVisitor implements VectorVisitor<Void, Void> {
       validateVectorCommon(vector, ArrowType.Bool.class);
     } else if (vector instanceof Decimal32Vector) {
       validateDecimalVector(vector, Decimal32Vector.MAX_PRECISION);
+    } else if (vector instanceof Decimal64Vector) {
+      validateDecimalVector(vector, Decimal64Vector.MAX_PRECISION);
     } else if (vector instanceof DecimalVector) {
       validateDecimalVector(vector, DecimalVector.MAX_PRECISION);
     } else if (vector instanceof Decimal256Vector) {

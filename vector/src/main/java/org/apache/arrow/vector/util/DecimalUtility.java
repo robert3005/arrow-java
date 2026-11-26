@@ -166,14 +166,14 @@ public class DecimalUtility {
   }
 
   /**
-   * Write the given long to the ArrowBuf at the given value index. This routine extends the
-   * original sign bit to a new upper area in 128-bit or 256-bit.
+   * Write the given long to the ArrowBuf at the given value index, sign-extending it for 128-bit
+   * and 256-bit decimals.
    */
   public static void writeLongToArrowBuf(long value, ArrowBuf bytebuf, int index, int byteWidth) {
-    if (byteWidth != 16 && byteWidth != 32) {
+    if (byteWidth != 8 && byteWidth != 16 && byteWidth != 32) {
       throw new UnsupportedOperationException(
           "DecimalUtility.writeLongToArrowBuf() currently supports "
-              + "128-bit or 256-bit width data");
+              + "64-bit, 128-bit or 256-bit width data");
     }
     final long startIndex = (long) index * byteWidth;
     bytebuf.checkBytes(startIndex, startIndex + byteWidth);
