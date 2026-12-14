@@ -27,7 +27,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 public class TestDecimalWriteBounds {
   @ParameterizedTest
-  @ValueSource(ints = {16, 32})
+  @ValueSource(ints = {8, 16, 32})
   public void testWriteLongChecksBufferBounds(int byteWidth) {
     try (BufferAllocator allocator = new RootAllocator(128);
         ArrowBuf buffer = allocator.buffer(3L * byteWidth)) {
